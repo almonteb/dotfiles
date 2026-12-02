@@ -20,6 +20,8 @@
 	rms = "!f(){ git rm --cached \"$1\";rm -r \"$1\";git config -f .gitmodules --remove-section \"submodule.$1\";git config -f .git/config --remove-section \"submodule.$1\";git add .gitmodules; }; f"
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset' --abbrev-commit --date=relative
 	pullall = "!f(){ git pull \"$@\" && git submodule update --init --recursive; }; f"
+	nwt = "!f() { [ -z \"$1\" ] && { echo \"Error: Provide a branch name.\"; return 1; }; root=$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd); mkdir -p \"$root/.worktrees\"; git worktree add -b \"$1\" \"$root/.worktrees/$1\"; }; f"
+	rwt = "!f() { [ -z \"$1\" ] && { echo \"Error: Provide a branch name.\"; return 1; }; root=$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd); git worktree remove \"$root/.worktrees/$1\"; }; f"
 [apply]
 	whitespace = nowarn
 [color]

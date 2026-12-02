@@ -8,3 +8,5 @@ pip-selfcheck.json
 lib64/
 .vscode/
 .pytest_cache/
+.claude/
+.worktrees/
