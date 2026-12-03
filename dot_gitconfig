@@ -20,7 +20,7 @@
 	rms = "!f(){ git rm --cached \"$1\";rm -r \"$1\";git config -f .gitmodules --remove-section \"submodule.$1\";git config -f .git/config --remove-section \"submodule.$1\";git add .gitmodules; }; f"
 	lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%Creset' --abbrev-commit --date=relative
 	pullall = "!f(){ git pull \"$@\" && git submodule update --init --recursive; }; f"
-	nwt = "!f() { [ -z \"$1\" ] && { echo \"Error: Provide a branch name.\"; return 1; }; root=$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd); mkdir -p \"$root/.worktrees\"; git worktree add -b \"$1\" \"$root/.worktrees/$1\"; }; f"
+	nwt = "!f() { [ -z \"$1\" ] && { echo \"Error: Provide a branch name.\"; return 1; }; root=$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd); def=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD || { git remote set-head origin --auto >/dev/null && git symbolic-ref --short refs/remotes/origin/HEAD; }) || { echo \"Error: Could not determine origin's default branch.\"; return 1; }; git fetch origin \"${def#origin/}\" || return 1; mkdir -p \"$root/.worktrees\"; git worktree add --track -b \"$1\" \"$root/.worktrees/$1\" \"$def\"; }; f"
 	rwt = "!f() { [ -z \"$1\" ] && { echo \"Error: Provide a branch name.\"; return 1; }; root=$(cd \"$(git rev-parse --git-common-dir)/..\" && pwd); git worktree remove \"$root/.worktrees/$1\"; }; f"
 [apply]
 	whitespace = nowarn
