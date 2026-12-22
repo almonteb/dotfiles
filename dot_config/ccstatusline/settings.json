@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "lines": [
+    [
+      {
+        "id": "1",
+        "type": "model",
+        "color": "cyan"
+      },
+      {
+        "id": "5f5077cf-354c-4a0f-8fb4-a086233cebf2",
+        "type": "separator"
+      },
+      {
+        "id": "2cadcc4a-7fd7-4a1a-8bdd-13184879380e",
+        "type": "thinking-effort"
+      },
+      {
+        "id": "2",
+        "type": "separator"
+      },
+      {
+        "id": "bb82117f-3537-4005-b87d-c53d7f35bb2c",
+        "type": "context-bar",
+        "metadata": {
+          "display": "slider"
+        }
+      },
+      {
+        "id": "4",
+        "type": "separator"
+      },
+      {
+        "id": "5",
+        "type": "git-branch",
+        "color": "magenta"
+      },
+      {
+        "id": "6",
+        "type": "separator"
+      },
+      {
+        "id": "7",
+        "type": "git-changes",
+        "color": "yellow"
+      },
+      {
+        "id": "ad76c2eb-8646-4941-ac53-775cb7ec905b",
+        "type": "separator"
+      },
+      {
+        "id": "591c0562-8267-4695-b173-ee27d2c218e6",
+        "type": "sandbox-status"
+      },
+      {
+        "id": "2e38f025-38c7-478e-8498-5c773817b34c",
+        "type": "separator"
+      },
+      {
+        "id": "12aacebb-e6da-414d-a93a-1852979792b7",
+        "type": "claude-session-id"
+      }
+    ],
+    [],
+    []
+  ],
+  "colorLevel": 2,
+  "defaultPaddingSide": "both",
+  "inheritSeparatorColors": false,
+  "globalBold": false,
+  "gitCacheTtlSeconds": 5,
+  "terminalWidthCacheTtlSeconds": 5,
+  "customCommandCacheTtlSeconds": 0,
+  "minimalistMode": false,
+  "powerline": {
+    "enabled": false,
+    "separators": [
+      ""
+    ],
+    "separatorInvertBackground": [
+      false
+    ],
+    "startCaps": [],
+    "endCaps": [],
+    "autoAlign": false,
+    "continueThemeAcrossLines": false
+  },
+  "installation": {
+    "method": "pinned",
+    "installedVersion": "2.2.34"
+  }
+}
